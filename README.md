@@ -3,16 +3,20 @@
 ADMET/InVivoPK raw data를 K-MELLODDY federated learning platform 제출 형식으로 자동 변환하는 파이프라인.
 K-MELLODY 사업단 2세부 참여 과제로 개발됨.
 
+---
+
 ## Pipeline Structure
 
-run_pipeline.py          ← 메인 실행 파일
-steps/
-├── step0_gachon_parser.py      ← CRO 보고서 파싱
-├── step1_smiles_standardize.py ← SMILES 표준화 (RDKit)
-├── step2_chemical_mapping.py   ← Chemical ID/Name 매핑
-├── step3_column_mapping.py     ← K-MELLODDY STD 컬럼 변환
-├── step4_validation.py         ← 유효성 검사
-└── step5_excel_output.py       ← STD Excel 출력
+| Step | File | Description |
+|------|------|-------------|
+| 0 | `step0_gachon_parser.py` | CRO 보고서 파싱 |
+| 1 | `step1_smiles_standardize.py` | SMILES 표준화 (RDKit) |
+| 2 | `step2_chemical_mapping.py` | Chemical ID/Name 매핑 |
+| 3 | `step3_column_mapping.py` | K-MELLODDY STD 컬럼 변환 |
+| 4 | `step4_validation.py` | 유효성 검사 |
+| 5 | `step5_excel_output.py` | STD Excel 출력 |
+
+---
 
 ## Installation
 
@@ -21,6 +25,8 @@ pip install pandas openpyxl xlrd
 # SMILES 표준화까지 원할 경우 추가
 pip install rdkit-pypi
 ```
+
+---
 
 ## Usage
 
@@ -67,6 +73,8 @@ python run_pipeline.py \
   --skip-smiles
 ```
 
+---
+
 ## Options
 
 | 옵션 | 기본값 | 설명 |
@@ -83,7 +91,13 @@ python run_pipeline.py \
 | `--compound-id` | 없음 | Chemical ID 수동 지정 |
 | `--no-dedup` | False | ID 중복통일 비활성화 |
 
+---
+
 ## Output
-data/output/finalized_std_ADMET_<timestamp>.xlsx
-├── Data 시트    ← 유효 데이터 (K-MELLODDY 제출용)
-└── _ERROR 시트  ← 오류 데이터 (원인 컬럼 포함)
+
+| 시트 | 내용 |
+|------|------|
+| `Data` | 유효 데이터 (K-MELLODDY 제출용) |
+| `_ERROR` | 오류 데이터 (원인 컬럼 포함) |
+
+출력 파일명: `finalized_std_ADMET_<timestamp>.xlsx`
