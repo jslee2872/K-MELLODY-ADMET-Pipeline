@@ -1,7 +1,6 @@
 # K-MELLODY ADMET Data Standardization Pipeline
 
 ADMET/InVivoPK raw data를 K-MELLODDY federated learning platform 제출 형식으로 자동 변환하는 파이프라인.
-K-MELLODY 사업단 2세부 참여 과제로 개발됨.
 
 ---
 
