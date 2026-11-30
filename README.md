@@ -1,7 +1,10 @@
 # K-MELLODY ADMET Data Standardization Pipeline
 
 ADMET/InVivoPK raw data를 K-MELLODDY federated learning platform 제출 형식으로 자동 변환하는 파이프라인.
-
+> 참고: 연구실 원본 보고서의 컬럼명을 담은 `config/pipeline_config.py`는
+> 과제 데이터와 직접 연결되어 포함하지 않았습니다. 파이프라인 구조와
+> K-MELLODDY 표준 컬럼 정의(`step3_column_mapping.py`의 `STD_COLUMNS`)는
+> 모두 공개되어 있습니다.
 ---
 
 ## Pipeline Structure
